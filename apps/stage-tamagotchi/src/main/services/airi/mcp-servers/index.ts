@@ -105,6 +105,20 @@ function resolveFallbackToolName(toolName: string): string | undefined {
   return toolName.slice(lastSeparatorIndex + toolNameSeparator.length)
 }
 
+/**
+ * Creates environment variables for spawning MCP server processes.
+ *
+ * Security: Only passes environment variables explicitly defined in the
+ * MCP server configuration. Does NOT inherit all environment variables
+ * from the main process to prevent disclosure of sensitive information
+ * like API keys, cloud credentials, or tokens.
+ *
+ * @see https://github.com/moeru-ai/airi/issues/1186
+ */
+function createSpawnEnv(overrides?: Record<string, string>): Record<string, string> {
+  return { ...overrides }
+}
+
 async function closeSession(session: McpServerSession) {
   try {
     await session.client.close()
